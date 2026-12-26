@@ -257,7 +257,7 @@ function M.lsp_attach(bufnr)
 		vim.lsp.inlay_hint.enable(not enabled, { bufnr = bufnr })
 	end, "toggle inlay hints")
 	set_buf("n", "tl", function()
-		vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled({ bufnr = bufnr }));
+		vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled({ bufnr = bufnr }), { bufnr = bufnr });
 	end, "toggle codelens")
 
 	set_buf("n", "<C-k>", vim.lsp.buf.hover, "show hover documentation")

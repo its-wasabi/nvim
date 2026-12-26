@@ -3,7 +3,7 @@ return function(client, bufnr)
 
 	if client.name == "rust_analyzer" then
 		if vim.fn.isdirectory("/usr/lib/rustlib/src/rust/library") == 0 then
-			require("wasabi.util").notify(
+			vim.notify(
 				"rust-src not found! - Install it with: sudo pacman -S rust-src\nWithout it, rust-analyzer has no stdlib completions or deep lints.",
 				vim.log.levels.WARN,
 				{ title = "rust-analyzer" }

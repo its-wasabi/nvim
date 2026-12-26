@@ -42,14 +42,22 @@ return {
 					command = "clippy",
 					extraArgs = {
 						"--",
-						"-W", "clippy::all",
+						"-D", "clippy::all",
+
+						"-D", "clippy::unwrap_used",
+						"-D", "clippy::expect_used",
+						"-D", "clippy::panic",
+						"-D", "clippy::unimplemented",
+
 						"-W", "clippy::pedantic",
 						"-W", "clippy::nursery",
-						"-W", "clippy::unwrap_used",
-						"-W", "clippy::expect_used",
-						"-W", "clippy::panic",
+
+						"-W", "clippy::cargo",
 						"-W", "clippy::todo",
-						"-W", "clippy::unimplemented",
+
+						"-W", "clippy::let_and_return",
+
+						"-A", "clippy::or_fun_call",
 					},
 				},
 				cargo = {
