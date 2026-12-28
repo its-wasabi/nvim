@@ -1,3 +1,14 @@
+local border = "none";
+
+local ai_completion = false;
+local model = "qwen2.5-coder-7b";
+local ai_completions_count = 1;
+
+local sources = { "lsp", "path", "buffer", "env", "dictionary", "thesaurus", "latex" };
+
+local cmp = require("blink.cmp");
+cmp.build():pwait();
+
 -- TODO: Remove when blink-cmp-latex finally starts supporting blink v2
 package.loaded["blink.cmp.lib.async"] = (function()
 	local task = require("blink.lib.task")
@@ -8,9 +19,31 @@ package.loaded["blink.cmp.lib.async"] = (function()
 	return task
 end)()
 
-
-local cmp = require("blink.cmp");
-local border = "none";
+if ai_completion then
+	table.insert(sources, "minuet")
+	require("minuet").setup({
+		provider = "openai_fim_compatible",
+		n_completions = ai_completions_count,
+		context_window = 8192,
+		context_ratio = 0.65,
+		provider_options = {
+			openai_fim_compatible = {
+				api_key = function()
+					return "lm-studio"
+				end,
+				name = "LMStudio",
+				end_point = "http://localhost:1234/v1/completions",
+				model = model,
+				optional = {
+					max_tokens = 64,
+					top_p = 0.9,
+					temperature = 0.0,
+					-- stop = { "<|endoftext|>", "<|file_sep|>", "<|fim_pad|>" },
+				},
+			},
+		},
+	})
+end
 
 cmp.setup({
 	keymap = require("keybinds").blink,
@@ -41,7 +74,7 @@ cmp.setup({
 
 		list = {
 			selection = { preselect = true, auto_insert = false },
-			cycle = { from_bottom = false },
+			cycle = { from_bottom = true, from_top = true },
 		},
 
 		ghost_text = { enabled = true },
@@ -74,7 +107,7 @@ cmp.setup({
 
 
 	sources = {
-		default = { "lsp", "path", "buffer", "env", "dictionary", "thesaurus", "latex" },
+		default = sources,
 
 		providers = {
 			lsp = {
@@ -157,6 +190,16 @@ cmp.setup({
 					definition_pointers = { "!", "&", "^" },
 				},
 			},
+
+			minuet = {
+				name = "minuet",
+				module = "minuet.blink",
+				max_items = ai_completions_count,
+				async = true,
+				timeout_ms = 5000,
+				score_offset = 100,
+			},
+
 		},
 	},
 })

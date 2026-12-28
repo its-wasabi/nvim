@@ -100,6 +100,7 @@ vim.pack.add({
 	{ src = "https://github.com/bydlw98/blink-cmp-env.git" },
 	{ src = "https://github.com/archie-judd/blink-cmp-words" },
 	{ src = "https://github.com/erooke/blink-cmp-latex.git" },
+	{ src = "https://github.com/milanglacier/minuet-ai.nvim" },
 	-- Session
 	{ src = "https://github.com/folke/persistence.nvim" },
 	-- Markdown

@@ -80,15 +80,13 @@ set("n", "<leader>cd", function()
 end, "set pwd to git root", { silent = false });
 
 M.blink = {
-	["<C-p>"]     = { "select_prev", "fallback" },
-	["<C-n>"]     = { "select_next", "fallback" },
-	["<C-e>"]     = { "hide" },
-	["<S-Tab>"]   = { "select_and_accept" },
-	["<C-Space>"] = { "show" },
-	["<C-k>"]     = { "scroll_documentation_up", "fallback" },
-	["<C-j>"]     = { "scroll_documentation_down", "fallback" },
+	["<S-Tab>"] = { "select_and_accept" },
+	["<C-n>"]   = { "show", "select_next" },
+	["<C-p>"]   = { "show", "select_prev" },
+	["<C-e>"]   = { "hide" },
+	["<C-k>"]   = { "scroll_documentation_up" },
+	["<C-j>"]   = { "scroll_documentation_down" },
 }
-
 
 function M.treesitter(select)
 	set({ "x", "o" }, "af", function()
